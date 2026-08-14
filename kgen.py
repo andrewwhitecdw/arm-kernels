@@ -47,6 +47,8 @@ def usage_error(*args, **kwargs):
 
 def generate_block(lines, clobber, block_ops, blk):
     def ignore_register(x):
+        if not x:
+            return True
         return x[0] not in ("x", "w", "v", "z", "d", "s", "h")
     indent = 8*" "
     count = blk.count
