@@ -58,8 +58,13 @@ def generate_block(lines, clobber, block_ops, blk):
             evaluated = eval(val)
         except SyntaxError as err:
             usage_error("Syntax error in operand range value: %s" % err.text)
-        if (evaluated is not None) and (len(evaluated) != count):
-            usage_error("Invalid length %d of operand range value '%s' (expected %d)" % (len(evaluated), val, count))
+        if evaluated is not None:
+            try:
+                length = len(evaluated)
+            except TypeError:
+                usage_error("Operand range value '%s' must be a sequence of length %d" % (val, count))
+            if length != count:
+                usage_error("Invalid length %d of operand range value '%s' (expected %d)" % (length, val, count))
         values.append(evaluated)
     for i in range(count):
         operands = [fmt % val[i] if val is not None else fmt for (fmt, val) in zip(formats, values)]
