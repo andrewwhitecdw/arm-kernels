@@ -29,10 +29,11 @@ int main(int argc, char ** argv)
     auto start = chrono::steady_clock::now();
     kernel(iters);
     auto end = chrono::steady_clock::now();
-    double seconds=chrono::duration_cast<chrono::microseconds>(end-start).count();
-    seconds = seconds * 1e-6;
+    chrono::duration<double> elapsed = end - start;
+    double seconds = elapsed.count();
 
-    double gops = kernel_ops / (seconds * 1e9);
+    double gops = (seconds > 0.0) ? kernel_ops / (seconds * 1e9)
+                                  : 0.0;
 
     const char sep = ';';
 	cout << description << sep << endl;
